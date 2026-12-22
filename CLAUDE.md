@@ -34,11 +34,22 @@ And on top of them:
 Before: 83 of 368 runs under the floor as the pages opened, 119 kinds after presses, 12 footer failures. After: none, light and
 dark device, desk and phone.
 
+## The Test fix (22 December 2026)
+
+The owner: "Do the small fixes" (the acronym engine's Test fix, Network-Acronyms 13aa88e, held back from the December pass). Ported to
+`pages/test.html` as on the acronym sites: a new test leaves out every command the student's last three tests asked (remembered in
+this browser under `windows-linux-commands:test-history`; blocked storage only means nothing is remembered; a list too short tops up
+from the test taken longest ago), and a wrong option is never the same command's other entry, never a definition the right one
+shares, and no two options read the same. It matters here: `ping` and `nslookup` are each listed twice (Windows and Linux), so a
+student could be marked wrong for a true answer. `verify/test-history.mjs` (ported, 23 checks): eight tests in a row, the key,
+blocked storage, the top-up, fair options; its 8 plants all caught; the live page as it was fails.
+
 ## Checks: `verify/` (need Playwright and Chromium; not needed to run the site)
 
 `bash verify/all.sh` runs them all and exits non-zero on any failure: the program's tools (see CySA-Sims' and Network-Sims'
 CLAUDE.md for how each works and was calibrated), `aaa-theme.mjs` with the device set to dark, then the engine's own checks as
-ported: `test-page.mjs` (`--plant=unlocked|nodisable|noword|noback|pale|sky`), `pause.mjs`
+ported: `test-page.mjs` (`--plant=unlocked|nodisable|noword|noback|pale|sky`), `test-history.mjs`
+(`--plant=noexclude|norecord|sharedkey|samemeaning|samedef|nofallback|sharedbest|bestunguarded`), `pause.mjs`
 (`--plant=zeroicon|noword|clockruns|stillontest|escape`) and `contrast.mjs` (`--plant`, `--plant-sky`). On the original pages
 the test-page check crashes (no Back button), pause fails 22 of its 40 checks (the empty button on every timed game, in both
 themes; a button and a pause screen on Flashcards), and contrast fails on the inks and the sky.

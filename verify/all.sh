@@ -4,7 +4,8 @@
 #   the program footer (footcheck), nothing under the Easier reading button or a pinned header (covers), nothing wider than a phone or
 #   off the left edge (wide), no words hidden by the page's own layout (overlap), nothing fetched from outside the site and no missing
 #   file (outside). Exits non-zero if any page fails. Pages are listed in verify/pages.txt.
-#   Then the acronym engine's own checks: test-page.mjs (the Test: Back, answers in words), pause.mjs (the timed games' pause button)
+#   Then the acronym engine's own checks: test-page.mjs (the Test: Back, answers in words), test-history.mjs (no command from the last
+#   three tests, fair wrong options), pause.mjs (the timed games' pause button)
 #   and contrast.mjs (14 screens in both themes, the inks against every stop of the sky).
 cd "$(dirname "$0")/.." || exit 2
 mapfile -t PS < verify/pages.txt; fail=0
@@ -19,5 +20,5 @@ out=$(node verify/overlap.mjs . "${PS[@]}"); echo "$out" | grep -v ": clear"; ec
 out=$(node verify/wide.mjs . "${PS[@]}"); echo "$out" | grep -v "+0px"; echo "$out" | grep -q "+[1-9]\|LEFT OF THE WINDOW" && fail=1
 out=$(node verify/outside.mjs . "${PS[@]}"); echo "$out" | grep -v "^ok"; echo "$out" | grep -q "OUTSIDE FAILURES 0" || fail=1
 # the acronym engine's own checks, ported with its fixes (Network-Acronyms, 24-27 October 2026)
-for c in test-page pause contrast; do out=$(node verify/$c.mjs 2>&1); st=$?; echo "$out" | tail -2; [ $st = 0 ] || { echo "FAIL verify/$c.mjs (exit $st)"; fail=1; }; done
+for c in test-page test-history pause contrast; do out=$(node verify/$c.mjs 2>&1); st=$?; echo "$out" | tail -2; [ $st = 0 ] || { echo "FAIL verify/$c.mjs (exit $st)"; fail=1; }; done
 echo "ALL CHECKS: $([ $fail = 0 ] && echo PASS || echo FAIL)"; exit $fail
